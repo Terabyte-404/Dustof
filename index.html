@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProClean Services - Professional Cleaning & Booking</title>
+    <meta name="description" content="Professional cleaning services for residential and commercial properties. Book online with our easy booking system.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="logo-text">Pro<span class="logo-accent">Clean</span></span>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#booking" class="nav-link">Book Now</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Professional Cleaning Services You Can Trust</h1>
+            <p class="hero-subtitle">Residential, Commercial & Specialized Cleaning Solutions</p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="scrollToBooking()">
+                    <i class="fas fa-calendar-check"></i> Book Online
+                </button>
+                <button class="btn-secondary" onclick="scrollToServices()">
+                    <i class="fas fa-th-large"></i> View Services
+                </button>
+            </div>
+            <div class="trust-indicators">
+                <div class="trust-item">
+                    <i class="fas fa-award"></i>
+                    <span>15+ Years Experience</span>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-users"></i>
+                    <span>100+ Happy Clients</span>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Fully Insured</span>
+                </div>
+                <div class="trust-item">
+                    <i class="fas fa-star"></i>
+                    <span>4.9/5 Rating</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://i.pinimg.com/736x/1f/84/34/1f8434d95a83b9cbf2488938cebe015b.jpg" alt="Professional Cleaning">
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Our Cleaning Services</h2>
+            <p class="section-subtitle">Comprehensive cleaning solutions for every need</p>
+            
+            <div class="services-grid">
+                <div class="service-card" data-service="residential">
+                    <div class="service-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>Residential Cleaning</h3>
+                    <ul class="service-features">
+                        <li>Regular House Cleaning</li>
+                        <li>Deep Cleaning</li>
+                        <li>Move In/Out Cleaning</li>
+                        <li>Post-Construction</li>
+                    </ul>
+                    <div class="service-price">
+                        <span class="price-from">From</span>
+                        <span class="price-amount">KSH 18,000</span>
+                        <span class="price-unit">per visit</span>
+                    </div>
+                    <button class="service-btn" onclick="selectService('residential')">Get Quote</button>
+                </div>
+
+                <div class="service-card" data-service="commercial">
+                    <div class="service-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Commercial Cleaning</h3>
+                    <ul class="service-features">
+                        <li>Office Cleaning</li>
+                        <li>Retail Spaces</li>
+                        <li>Industrial Facilities</li>
+                        <li>Medical Offices</li>
+                    </ul>
+                    <div class="service-price">
+                        <span class="price-from">From</span>
+                        <span class="price-amount">KSH 30,000</span>
+                        <span class="price-unit">per visit</span>
+                    </div>
+                    <button class="service-btn" onclick="selectService('commercial')">Get Quote</button>
+                </div>
+
+                <div class="service-card" data-service="specialized">
+                    <div class="service-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Specialized Services</h3>
+                    <ul class="service-features">
+                        <li>Carpet Cleaning</li>
+                        <li>Window Washing</li>
+                        <li>Pressure Washing</li>
+                        <li>Upholstery Cleaning</li>
+                    </ul>
+                    <div class="service-price">
+                        <span class="price-from">From</span>
+                        <span class="price-amount">KSH 12,000</span>
+                        <span class="price-unit">per service</span>
+                    </div>
+                    <button class="service-btn" onclick="selectService('specialized')">Get Quote</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking" class="booking">
+        <div class="container">
+            <h2 class="section-title">Book Your Cleaning Service</h2>
+            <p class="section-subtitle">Simple 3-step booking process</p>
+            
+            <div class="booking-progress">
+                <div class="progress-step active" data-step="1">
+                    <span class="step-number">1</span>
+                    <span class="step-title">Service Details</span>
+                </div>
+                <div class="progress-step" data-step="2">
+                    <span class="step-number">2</span>
+                    <span class="step-title">Schedule</span>
+                </div>
+                <div class="progress-step" data-step="3">
+                    <span class="step-number">3</span>
+                    <span class="step-title">Confirmation</span>
+                </div>
+            </div>
+
+            <div class="booking-form-container">
+                <form id="booking-form" class="booking-form">
+                    <!-- Step 1: Service Details -->
+                    <div class="form-step active" data-step="1">
+                        <h3>Select Your Service</h3>
+                        <div class="form-group">
+                            <label for="service-type">Service Type *</label>
+                            <select id="service-type" name="serviceType" required>
+                                <option value="">Choose a service</option>
+                                <option value="residential-regular">Residential - Regular Cleaning</option>
+                                <option value="residential-deep">Residential - Deep Cleaning</option>
+                                <option value="residential-move">Residential - Move In/Out</option>
+                                <option value="commercial-office">Commercial - Office</option>
+                                <option value="commercial-retail">Commercial - Retail</option>
+                                <option value="specialized-carpet">Specialized - Carpet Cleaning</option>
+                                <option value="specialized-window">Specialized - Window Washing</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="bedrooms">Bedrooms</label>
+                                <input type="number" id="bedrooms" name="bedrooms" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="bathrooms">Bathrooms</label>
+                                <input type="number" id="bathrooms" name="bathrooms" min="0">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="frequency">Service Frequency</label>
+                            <select id="frequency" name="frequency">
+                                <option value="one-time">One Time</option>
+                                <option value="weekly">Weekly</option>
+                                <option value="bi-weekly">Bi-Weekly</option>
+                                <option value="monthly">Monthly</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="special-requests">Special Requests</label>
+                            <textarea id="special-requests" name="specialRequests" rows="3"></textarea>
+                        </div>
+
+                        <div class="price-estimate">
+                            <div class="estimate-label">Estimated Price:</div>
+                            <div class="estimate-amount" id="price-estimate">KSH 0</div>
+                        </div>
+
+                        <button type="button" class="btn-next" onclick="nextStep(2)">Continue to Scheduling</button>
+                    </div>
+
+                    <!-- Step 2: Schedule -->
+                    <div class="form-step" data-step="2">
+                        <h3>Choose Your Date & Time</h3>
+                        <div class="form-group">
+                            <label for="booking-date">Preferred Date *</label>
+                            <input type="date" id="booking-date" name="bookingDate" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Available Time Slots *</label>
+                            <div class="time-slots">
+                                <button type="button" class="time-slot" data-time="08:00">8:00 AM</button>
+                                <button type="button" class="time-slot" data-time="10:00">10:00 AM</button>
+                                <button type="button" class="time-slot" data-time="12:00">12:00 PM</button>
+                                <button type="button" class="time-slot" data-time="14:00">2:00 PM</button>
+                                <button type="button" class="time-slot" data-time="16:00">4:00 PM</button>
+                                <button type="button" class="time-slot" data-time="18:00">6:00 PM</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">Service Address *</label>
+                            <input type="text" id="address" name="address" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <button type="button" class="btn-prev" onclick="prevStep(1)">Back</button>
+                            </div>
+                            <div class="form-group">
+                                <button type="button" class="btn-next" onclick="nextStep(3)">Continue to Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Contact Info -->
+                    <div class="form-step" data-step="3">
+                        <h3>Your Contact Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="first-name">First Name *</label>
+                                <input type="text" id="first-name" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="last-name">Last Name *</label>
+                                <input type="text" id="last-name" name="lastName" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-method">Preferred Contact Method</label>
+                            <select id="contact-method" name="contactMethod">
+                                <option value="email">Email</option>
+                                <option value="phone">Phone</option>
+                                <option value="sms">SMS</option>
+                            </select>
+                        </div>
+
+                        <div class="booking-summary">
+                            <h4>Booking Summary</h4>
+                            <div id="summary-content"></div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <button type="button" class="btn-prev" onclick="prevStep(2)">Back</button>
+                            </div>
+                            <div class="form-group">
+                                <button type="submit" class="btn-submit">Complete Booking</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get in Touch</h2>
+            <p class="section-subtitle">We're here to help with all your cleaning needs</p>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Phone</h3>
+                            <p>(555) 123-4567</p>
+                            <p class="contact-subtitle">Mon-Fri: 8AM-6PM</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p>info@proclean.com</p>
+                            <p class="contact-subtitle">24/7 Response</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Service Areas</h3>
+                            <p>Greater Metropolitan Area</p>
+                            <p class="contact-subtitle">30-mile radius</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item emergency">
+                        <div class="contact-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Emergency Service</h3>
+                            <p>(555) 999-0000</p>
+                            <p class="contact-subtitle">24/7 Available</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form id="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contact-name">Name *</label>
+                                <input type="text" id="contact-name" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email">Email *</label>
+                                <input type="email" id="contact-email" name="email" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-phone">Phone</label>
+                            <input type="tel" id="contact-phone" name="phone">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-message">Message *</label>
+                            <textarea id="contact-message" name="message" rows="5" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-broom"></i>
+                        <span>ProClean</span>
+                    </div>
+                    <p>Professional cleaning services you can trust. Serving our community with excellence for over 15 years.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#services">Residential Cleaning</a></li>
+                        <li><a href="#services">Commercial Cleaning</a></li>
+                        <li><a href="#services">Deep Cleaning</a></li>
+                        <li><a href="#services">Specialized Services</a></li>
+                        <li><a href="#services">Emergency Service</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#staff">Our Team</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#testimonials">Reviews</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cancellation Policy</a></li>
+                        <li><a href="#">Insurance Information</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 ProClean Services. All rights reserved.</p>
+                <p>Licensed, Bonded & Insured | License #CLN-2024-001</p>
+            </div>
+        </div>
+    </footer>
+
+    
+    <script src="script.js"></script>
+</body>
+</html>
